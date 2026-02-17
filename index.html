@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananya Birthday Special | Netflix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --nfx-red: #e50914;
+            --nfx-black: #141414;
+            --ease: cubic-bezier(0.5, 0, 0.1, 1);
+            --glow: 0 0 20px rgba(229, 9, 20, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: #000; 
+            color: white; 
+            font-family: 'Montserrat', sans-serif; 
+            overflow-x: hidden; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 5%;
+            display: flex; align-items: center; z-index: 1000;
+            transition: background 0.5s ease, padding 0.5s ease;
+        }
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 12px 5%;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo { 
+            color: var(--nfx-red); 
+            font-family: 'Bebas Neue'; 
+            font-size: 2.8rem; 
+            margin-right: 40px;
+            filter: drop-shadow(0 0 5px rgba(229, 9, 20, 0.2));
+        }
+        .nav-links { display: flex; gap: 20px; font-size: 0.9rem; list-style: none; }
+        .nav-links li { cursor: pointer; opacity: 0.7; transition: 0.3s; }
+        .nav-links li:hover { opacity: 1; color: var(--nfx-red); }
+
+        /* --- TUDUM INTRO --- */
+        #intro-overlay {
+            position: fixed; inset: 0; background: #000; z-index: 10000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .n-text {
+            font-family: 'Bebas Neue'; font-size: 15vw; color: var(--nfx-red);
+            opacity: 0; transform: scale(0.8);
+        }
+        .active-tudum .n-text { animation: tudum-vibe 3s var(--ease) forwards; }
+        
+        @keyframes tudum-vibe {
+            0% { opacity: 0; transform: scale(0.5); filter: blur(30px) brightness(0.5); }
+            40% { opacity: 1; transform: scale(1.1); filter: blur(0px) brightness(1.2); }
+            70% { opacity: 1; transform: scale(1); filter: blur(0px); }
+            100% { transform: scale(5); opacity: 0; filter: blur(40px); }
+        }
+
+        /* --- HERO SECTION --- */
+        #app { display: none; opacity: 0; }
+
+        .hero {
+            height: 100vh; width: 100%; position: relative;
+            /* UPDATED BACKGROUND IMAGE SOURCE */
+            background-image: linear-gradient(to right, rgba(0,0,0,0.9) 10%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.8) 100%),
+                              linear-gradient(to bottom, rgba(0,0,0,0) 60%, #000 100%),
+                              url('Gemini_Generated_Image_jge41zjge41zjge4.JPEG'); 
+            background-size: cover; 
+            background-position: center 30%; /* Slightly adjusted for better cropping */
+            background-repeat: no-repeat;
+            display: flex; 
+            align-items: center; 
+            padding: 0 5%;
+            transition: transform 2s var(--ease);
+            transform: scale(1.1);
+        }
+        
+        #app.reveal-bg .hero { transform: scale(1); }
+
+        .hero-content { max-width: 800px; transform: translateY(30px); opacity: 0; transition: 1.2s var(--ease); z-index: 10; }
+        .hero-content.reveal { transform: translateY(0); opacity: 1; }
+        
+        .hero-title { 
+            font-family: 'Bebas Neue'; font-size: clamp(60px, 12vw, 130px); 
+            line-height: 0.82; margin-bottom: 15px;
+            background: linear-gradient(to bottom, #fff 60%, #999);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-sub { color: #46d369; font-weight: bold; margin-bottom: 20px; font-size: 1.3rem; letter-spacing: 1px; }
+
+        /* --- BUTTONS --- */
+        .btn-group { display: flex; gap: 15px; }
+        .btn {
+            padding: 14px 38px; font-weight: 700; border-radius: 6px; border: none;
+            cursor: pointer; font-size: 1.1rem; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .btn-play { background: white; color: black; }
+        .btn-play:hover { background: #e6e6e6; transform: scale(1.08); box-shadow: 0 5px 20px rgba(255,255,255,0.3); }
+        .btn-info { background: rgba(109, 109, 110, 0.7); color: white; backdrop-filter: blur(10px); }
+        .btn-info:hover { background: rgba(109, 109, 110, 0.9); transform: scale(1.08); }
+
+        /* --- SLIDER --- */
+        .slider-section { padding: 60px 0; margin-top: -100px; position: relative; z-index: 100; }
+        .slider-title { margin-left: 5%; font-family: 'Bebas Neue'; font-size: 2rem; margin-bottom: 20px; opacity: 0.9; }
+
+        .slider-track {
+            display: flex; gap: 12px; padding: 40px 5%;
+            overflow-x: auto; scrollbar-width: none;
+        }
+        .slider-track::-webkit-scrollbar { display: none; }
+
+        .slide-card {
+            flex: 0 0 320px; aspect-ratio: 16/9; position: relative;
+            cursor: pointer; transition: transform 0.6s var(--ease), box-shadow 0.6s ease;
+            border-radius: 6px; background: #222; overflow: hidden;
+        }
+        .slide-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease; }
+        
+        .slide-card:hover { 
+            transform: scale(1.5); 
+            z-index: 1000; 
+            box-shadow: 0 25px 50px rgba(0,0,0,1);
+        }
+        .slide-card:hover img { filter: brightness(1.1); }
+
+        .ep-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+            display: flex; align-items: flex-end; padding: 15px; opacity: 0; transition: 0.3s;
+        }
+        .slide-card:hover .ep-overlay { opacity: 1; }
+        .ep-label { font-size: 13px; font-weight: 700; color: #fff; }
+
+        .badge {
+            position: absolute; top: 12px; left: 12px; background: var(--nfx-red);
+            padding: 3px 8px; font-size: 11px; font-weight: 800; border-radius: 3px;
+        }
+
+        footer { padding: 100px 5%; text-align: center; color: #666; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav id="main-nav" style="display:none;">
+        <div class="logo">NETFLIX</div>
+        <ul class="nav-links">
+            <li>Home</li>
+            <li>Series</li>
+            <li>Films</li>
+            <li>New & Popular</li>
+            <li>My List</li>
+        </ul>
+    </nav>
+
+    <div id="intro-overlay">
+        <button id="start-btn" class="btn btn-play" onclick="startApp()">▶ PLAY BIRTHDAY SPECIAL</button>
+        <div class="n-text" id="tudum-text">ANANYA</div>
+    </div>
+
+    <div id="app">
+        <section class="hero">
+            <div class="hero-content" id="hero-reveal">
+                <p class="hero-sub">99% Match · 2026 · Special Event</p>
+                <h1 class="hero-title">HAPPY <br> BIRTHDAY <br> <span style="color:var(--nfx-red)">ANANYA</span></h1>
+                <p style="margin-bottom: 30px; max-width: 550px; line-height: 1.6; font-size: 1.15rem; color: #ccc;">
+                    Experience the legendary journey of grace, joy, and the perfect main character. 
+                    Streaming only on her special day.
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-play"><span>▶</span> Play</button>
+                    <button class="btn btn-info"><span>ⓘ</span> More Info</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="slider-section">
+            <h2 class="slider-title">TRENDING NOW: HER BEST MOMENTS</h2>
+            <div class="slider-track">
+                
+                <div class="slide-card">
+                    <div class="badge">TOP 10</div>
+                    <img src="WhatsApp Image 2026-02-18 at 00.12.29 (1).jpeg">
+                    <div class="ep-overlay"><div class="ep-label">EP 1: The Iconic Smile</div></div>
+                </div>
+
+                <div class="slide-card">
+                    <img src="WhatsApp Image 2026-02-18 at 00.12.27 (4).jpeg">
+                    <div class="ep-overlay"><div class="ep-label">EP 2: Main Character Energy</div></div>
+                </div>
+
+                <div class="slide-card">
+                    <img src="WhatsApp Image 2026-02-18 at 00.12.29.jpeg">
+                    <div class="ep-overlay"><div class="ep-label">EP 3: Saree Elegance</div></div>
+                </div>
+
+                <div class="slide-card">
+                    <img src="WhatsApp Image 2026-02-18 at 00.12.28 (8).jpeg">
+                    <div class="ep-overlay"><div class="ep-label">EP 4: Golden Hours</div></div>
+                </div>
+
+                <div class="slide-card">
+                    <img src="WhatsApp Image 2026-02-17 at 23.39.44.jpeg">
+                    <div class="ep-overlay"><div class="ep-label">EP 5: Childhood Magic</div></div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            &copy; 2026 Ananya Entertainment · All Rights Reserved
+        </footer>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        function startApp() {
+            document.getElementById('start-btn').style.display = 'none';
+            document.getElementById('intro-overlay').classList.add('active-tudum');
+            document.getElementById('tudum-text').style.opacity = '1';
+
+            setTimeout(() => {
+                document.getElementById('intro-overlay').style.transition = 'opacity 1.5s var(--ease)';
+                document.getElementById('intro-overlay').style.opacity = '0';
+                
+                setTimeout(() => {
+                    document.getElementById('intro-overlay').style.display = 'none';
+                    document.getElementById('app').style.display = 'block';
+                    document.getElementById('main-nav').style.display = 'flex';
+                    
+                    setTimeout(() => { 
+                        document.getElementById('app').style.opacity = '1'; 
+                        document.getElementById('app').classList.add('reveal-bg');
+                        document.getElementById('hero-reveal').classList.add('reveal');
+                    }, 50);
+                }, 1000);
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
